@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#136b3a">
+<title>หลังบ้านร้านค้าออนไลน์ · Delish Foods</title>
+<style>
+:root{--bg:#eef7f1;--card:#fff;--tx:#13261b;--mu:#587264;--bd:#c9e1d2;--ac:#1a8a4b;--acx:#fff;--wn:#fff4e5;--er:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:760px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,#136b3a,#26a35f);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(19,107,58,.25);display:flex;gap:12px;align-items:center}
+.home{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;text-decoration:none;font-size:20px}
+h1{font-size:20px;margin:0 0 2px;color:#fff}
+.sub{color:#e3f6ea;margin:0;font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--ac);border-radius:12px;padding:14px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px}
+button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:700}
+.all{width:100%;padding:14px;font-size:16px;margin-bottom:12px;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.btn{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:#f7fbf8;text-align:left;font-weight:600}
+.btn:hover{border-color:var(--ac);background:#eaf6ee}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.warn{display:none;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--wn);border-left:4px solid #e0a100;font-size:13px;line-height:1.6}
+.row{display:grid;grid-template-columns:auto 110px 1fr;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}
+.row input[type=text]{width:100%;padding:8px 9px;border:1px solid var(--bd);border-radius:8px;font:inherit;font-size:13px;background:var(--bg)}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:var(--ac)}
+.acts{display:flex;gap:8px;margin-top:10px}.acts button{flex:1}
+.hint{font-size:13px;color:var(--mu);margin:8px 0 0}
+.credit{text-align:center;color:var(--mu);font-size:12px;margin:18px 0 6px}
+@media (max-width:520px){.row{grid-template-columns:auto 1fr}.row input[type=text]{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero"><a class="home" href="https://suphatsonw-glitch.github.io/homepage/" title="หน้าโฮม">🏠</a><div><h1>🛍️ หลังบ้านร้านค้าออนไลน์</h1>
+<p class="sub">เปิดหลังบ้าน Shopee · Lazada · TikTok Shop · Grab · LINE MAN · LINE OA · Gmail ได้ในคลิกเดียว</p></div></div>
+
+<section class="card">
+  <h2>เปิดหลังบ้าน <button type="button" id="gear">⚙️ ตั้งค่าลิงก์</button></h2>
+  <button type="button" class="p all" id="openAll">🚀 เปิดทั้งหมด</button>
+  <div class="grid" id="grid"></div>
+  <div class="warn" id="warn">Chrome บล็อกบางหน้าไว้ 👉 กดไอคอน <b>ป๊อปอัปถูกบล็อก</b> ที่มุมขวาของช่อง URL → เลือก <b>"อนุญาตป๊อปอัปและการเปลี่ยนเส้นทางจากเว็บนี้เสมอ"</b> → กด "เปิดทั้งหมด" อีกครั้ง (ทำครั้งเดียว)</div>
+  <p class="hint">ครั้งแรกแต่ละเว็บต้องล็อกอินเอง หลังจากนั้น Chrome จะจำไว้ · แต่ละเครื่องตั้งค่าลิงก์แยกกัน</p>
+</section>
+
+<section class="card" id="editCard" hidden>
+  <h2>⚙️ ตั้งค่าลิงก์ <small style="font-weight:400;color:var(--mu)">ติ๊กออก = ซ่อนปุ่ม</small></h2>
+  <div id="edit"></div>
+  <div class="acts"><button type="button" id="reset">คืนค่าเริ่มต้น</button><button type="button" class="p" id="save">บันทึก</button></div>
+</section>
+
+<p class="credit">จัดทำโดย Suphason.w · Delish Foods</p>
+</main>
+<script>
+(function () {
+  var KEY = 'bol_links_v2'
+  var DEFAULTS = [
+    { id: 'shopee', name: 'Shopee', letter: 'S', color: '#ee4d2d', url: 'https://seller.shopee.co.th/', on: true },
+    { id: 'lazada', name: 'Lazada', letter: 'L', color: '#0f146d', url: 'https://sellercenter.lazada.co.th/', on: true },
+    { id: 'tiktok', name: 'TikTok Shop', letter: 'T', color: '#111111', url: 'https://seller-th.tiktok.com/homepage', on: true },
+    { id: 'grab', name: 'Grab', letter: 'G', color: '#00b14f', url: 'https://merchant.grab.com/dashboard', on: true },
+    { id: 'lineman', name: 'LINE MAN', letter: 'LM', color: '#00b900', url: 'https://merchant.wongnai.com/', on: true },
+    { id: 'gmail', name: 'Gmail', letter: 'M', color: '#d93025', url: 'https://mail.google.com/', on: true },
+    { id: 'lineoa', name: 'LINE OA', letter: 'OA', color: '#06c755', url: 'https://account.line.biz/login', on: true }
+  ]
+  var $ = function (id) { return document.getElementById(id) }
+  function fresh() { return DEFAULTS.map(function (d) { return Object.assign({}, d) }) }
+  function load() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || 'null')
+      if (Array.isArray(saved)) return DEFAULTS.map(function (d) { var s = saved.filter(function (x) { return x.id === d.id })[0]; return s ? Object.assign({}, d, { url: s.url || d.url, on: s.on !== false }) : Object.assign({}, d) })
+    } catch (e) { }
+    return fresh()
+  }
+  function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list.map(function (x) { return { id: x.id, url: x.url, on: x.on } }))) } catch (e) { } }
+  function okUrl(u) { return /^https?:\/\//i.test(u) }
+  var links = load()
+  function openOne(url) { if (!okUrl(url)) return true; var w = window.open(url, '_blank'); if (w) { try { w.opener = null } catch (e) { } } return !!w }
+  function render() {
+    var grid = $('grid'); grid.innerHTML = ''
+    links.forEach(function (l) {
+      if (!l.on) return
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'
+      b.innerHTML = '<span class="dot"></span><span></span>'
+      b.firstChild.style.background = l.color; b.firstChild.textContent = l.letter; b.lastChild.textContent = l.name
+      b.onclick = function () { if (!openOne(l.url)) $('warn').style.display = 'block' }
+      grid.appendChild(b)
+    })
+    $('openAll').disabled = !links.some(function (l) { return l.on })
+  }
+  $('openAll').onclick = function () {
+    var blocked = false
+    links.forEach(function (l) { if (l.on && !openOne(l.url)) blocked = true })
+    $('warn').style.display = blocked ? 'block' : 'none'
+  }
+  function renderEdit() {
+    var edit = $('edit'); edit.innerHTML = ''
+    links.forEach(function (l, i) {
+      var row = document.createElement('div'); row.className = 'row'
+      row.innerHTML = '<input type="checkbox" title="แสดง/ซ่อน"><label></label><input type="text" inputmode="url">'
+      row.children[0].checked = l.on; row.children[1].textContent = l.name; row.children[2].value = l.url
+      row.children[0].onchange = function () { links[i].on = this.checked }
+      row.children[2].oninput = function () { links[i].url = this.value.trim(); this.style.borderColor = okUrl(links[i].url) ? '' : 'var(--er)' }
+      edit.appendChild(row)
+    })
+  }
+  $('gear').onclick = function () { var c = $('editCard'); if (c.hidden) { renderEdit(); c.hidden = false; c.scrollIntoView({ behavior: 'smooth' }) } else c.hidden = true }
+  $('save').onclick = function () {
+    var bad = links.filter(function (l) { return !okUrl(l.url) })
+    if (bad.length) return alert('ลิงก์ต้องขึ้นต้นด้วย https:// — ตรวจ: ' + bad.map(function (l) { return l.name }).join(', '))
+    save(links); render(); $('editCard').hidden = true
+  }
+  $('reset').onclick = function () { if (!confirm('คืนลิงก์ทั้งหมดเป็นค่าเริ่มต้น?')) return; links = fresh(); save(links); render(); renderEdit() }
+  render()
+})()
+</script>
+</body>
+</html>
